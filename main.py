@@ -3,9 +3,10 @@ import sys
 
 url = "https://freepastebin.com/api/pastes"
 
-print("Please enter content: ")
-content = sys.stdin.read()
+file_path = input("Please enter path to file: ")
 
+with open(file_path, "r") as f:
+    content = f.read()
 print()
 
 print("Please Enter Title: ")
@@ -14,8 +15,7 @@ title = sys.stdin.read()
 data = {
         "content": content,
         "title": title,
-        "language": "text"
-        }
+        "language": "text"                                                            }
 
 print()
 print("Doing Stuff...")
